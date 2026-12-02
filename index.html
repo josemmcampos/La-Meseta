@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Microempresa La Meseta, ubicada en Jinotepe. Calidad, tradición y sabor en cada producto.">
+
+    <title>La Meseta | Tradición y Calidad</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #183d32;
+            --verde-claro: #285b46;
+            --dorado: #c59b55;
+            --crema: #f7f4ed;
+            --blanco: #ffffff;
+            --texto: #333c36;
+            --gris: #777e78;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+        }
+
+        /* NAVEGACION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(24, 61, 50, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 3px 15px rgba(0,0,0,.12);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--dorado);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* PORTADA */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(90deg,
+                rgba(13, 37, 29, .94),
+                rgba(13, 37, 29, .65),
+                rgba(13, 37, 29, .15)),
+                url('5.jpeg') center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            animation: aparecer 1s ease;
+        }
+
+        .etiqueta {
+            color: var(--dorado);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(45px, 6vw, 76px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--dorado);
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #e5e9e4;
+            max-width: 580px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--dorado);
+            color: #1b3026;
+            padding: 15px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        /* GENERAL */
+
+        .section {
+            padding: 90px 8%;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde);
+            font-size: clamp(32px, 4vw, 45px);
+            margin-bottom: 22px;
+        }
+
+        .section-description {
+            color: var(--gris);
+            line-height: 1.9;
+            max-width: 750px;
+        }
+
+        /* UBICACION */
+
+        .location {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .location-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 15px 15px 0 var(--dorado);
+        }
+
+        .location-info p {
+            line-height: 1.9;
+            margin-bottom: 18px;
+            color: var(--gris);
+        }
+
+        .location-tag {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #e9e3d5;
+            color: var(--verde);
+            font-weight: 700;
+            border-left: 4px solid var(--dorado);
+            margin-top: 10px;
+        }
+
+        /* HISTORIA */
+
+        .history {
+            background: var(--verde);
+            color: white;
+        }
+
+        .history .section-title {
+            color: white;
+        }
+
+        .history .section-description {
+            color: #d1ddd5;
+            max-width: 900px;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            margin-top: 35px;
+        }
+
+        .history-card {
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 30px;
+            border-radius: 6px;
+            transition: .3s;
+        }
+
+        .history-card:hover {
+            background: rgba(255,255,255,.06);
+            transform: translateY(-5px);
+        }
+
+        .history-card h3 {
+            color: var(--dorado);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .history-card p {
+            color: #d1ddd5;
+            line-height: 1.9;
+        }
+
+        /* PRODUCTOS */
+
+        .products {
+            background: white;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .products-header .section-description {
+            margin: auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--crema);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .35s;
+            border: 1px solid #eee9dd;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            color: var(--verde);
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+        }
+
+        .product-info p {
+            color: var(--gris);
+            font-size: 13px;
+            margin-top: 9px;
+        }
+
+        /* IMPACTO */
+
+        .impact {
+            background: #eee9dc;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 6px;
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .impact-card .number {
+            font-family: 'Playfair Display', serif;
+            color: var(--verde);
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .impact-card h3 {
+            color: var(--verde);
+            margin-bottom: 12px;
+        }
+
+        .impact-card p {
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* FUTURO */
+
+        .future {
+            background: white;
+            text-align: center;
+        }
+
+        .future .section-description {
+            margin: auto;
+        }
+
+        .future-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .future-content p {
+            color: var(--gris);
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        /* LLAMADO FINAL */
+
+        .cta {
+            background:
+                linear-gradient(rgba(24,61,50,.93),
+                rgba(24,61,50,.93)),
+                url('1.jpeg') center/cover;
+            text-align: center;
+            padding: 85px 20px;
+            color: white;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            color: #d9e0db;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102a22;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        footer h3 span {
+            color: var(--dorado);
+        }
+
+        footer p {
+            color: #b7c5bc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-line {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin: 25px 0;
+        }
+
+        /* ANIMACIONES */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .location {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--verde);
+                flex-direction: column;
+                padding: 25px;
+                gap: 22px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 550px;
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-image img {
+                height: 300px;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGACION -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">LA <span>MESETA.</span></a>
+
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Abrir menú" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#historia">Nosotros</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+                <li><a href="#futuro">Proyección</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="etiqueta">Tradición • Calidad • Sabor</div>
+
+            <h1>
+                El auténtico sabor de
+                <span>La Meseta.</span>
+            </h1>
+
+            <p>
+                Somos una microempresa nicaragüense comprometida
+                con la elaboración y comercialización de productos
+                de calidad, llevando tradición y sabor a cada hogar.
+            </p>
+
+            <a href="#productos" class="btn">
+                Descubrir nuestros productos →
+            </a>
+        </div>
+    </section>
+
+    <!-- UBICACION -->
+    <section class="section" id="ubicacion">
+        <div class="section-container location">
+
+            <div class="location-info">
+                <div class="section-label">Dónde nos encontramos</div>
+
+                <h2 class="section-title">
+                    Desde Jinotepe para Nicaragua
+                </h2>
+
+                <p>
+                    Ubicada en el municipio de <strong>Jinotepe</strong>,
+                    específicamente en el barrio
+                    <strong>Román Esteban</strong>, la microempresa
+                    La Meseta representa el esfuerzo y emprendimiento
+                    de una familia nicaragüense.
+                </p>
+
+                <p>
+                    Fundada a principios del año 2016 por los hermanos
+                    <strong>José Selva y Reyes Selva</strong>, ha
+                    trabajado constantemente para ofrecer productos
+                    de calidad y satisfacer las necesidades de sus clientes.
+                </p>
+
+                <div class="location-tag">
+                    📍 Jinotepe, Carazo, Nicaragua
+                </div>
+            </div>
+
+            <div class="location-image">
+                <img src="5.jpeg" alt="Productos de Microempresa La Meseta">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="section history" id="historia">
+        <div class="section-container">
+
+            <div class="section-label">Nuestra trayectoria</div>
+
+            <h2 class="section-title">
+                Historia y crecimiento
+            </h2>
+
+            <p class="section-description">
+                Una historia construida con esfuerzo, dedicación
+                y visión empresarial desde el año 2016.
+            </p>
+
+            <div class="history-grid">
+
+                <article class="history-card">
+                    <h3>Nuestros inicios</h3>
+
+                    <p>
+                        La Meseta comenzó con una inversión modesta,
+                        enfocándose en la producción y comercialización
+                        de productos locales. Gracias al esfuerzo de
+                        sus fundadores, logró establecerse y crecer
+                        progresivamente en el mercado.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <h3>Desarrollo empresarial</h3>
+
+                    <p>
+                        Con el paso del tiempo, la empresa ha diversificado
+                        su catálogo, fortalecido sus relaciones con
+                        proveedores y distribuidores y ampliado su
+                        alcance comercial en Jinotepe y municipios cercanos.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="section products" id="productos">
+
+        <div class="section-container">
+
+            <div class="products-header">
+                <div class="section-label">Calidad en cada presentación</div>
+
+                <h2 class="section-title">
+                    Nuestros productos
+                </h2>
+
+                <p class="section-description">
+                    Descubre nuestra variedad de productos,
+                    elaborados para ofrecer una experiencia
+                    de sabor y calidad.
+                </p>
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card">
+                    <img src="5.jpeg" alt="Yuca barbacoa"
+                         loading="lazy">
+
+                    <div class="product-info">
+                        <h3>Yuca barbacoa</h3>
+                        <p>Una deliciosa opción para disfrutar.</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="1.jpeg" alt="Plátanos con sal"
+                         loading="lazy">
+
+                    <div class="product-info">
+                        <h3>Plátanos con sal</h3>
+                        <p>Sabor tradicional en cada porción.</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="2.jpeg" alt="Plátanos con limón"
+                         loading="lazy">
+
+                    <div class="product-info">
+                        <h3>Plátanos con limón</h3>
+                        <p>Una combinación especial de sabores.</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="6.jpeg" alt="Maduro"
+                         loading="lazy">
+
+                    <div class="product-info">
+                        <h3>Maduro</h3>
+                        <p>Una alternativa con sabor tradicional.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section class="section impact" id="impacto">
+
+        <div class="section-container">
+
+            <div class="section-label">Nuestro compromiso</div>
+
+            <h2 class="section-title">
+                Impacto en la comunidad
+            </h2>
+
+            <p class="section-description">
+                Más allá de producir y comercializar alimentos,
+                La Meseta busca contribuir al desarrollo económico
+                y social de su comunidad.
+            </p>
+
+            <div class="impact-grid">
+
+                <article class="impact-card">
+                    <div class="number">01</div>
+                    <h3>Generación de empleo</h3>
+                    <p>
+                        Contribuimos a la generación de oportunidades
+                        laborales y al desarrollo de las personas
+                        que forman parte de nuestra empresa.
+                    </p>
+                </article>
+
+                <article class="impact-card">
+                    <div class="number">02</div>
+                    <h3>Apoyo local</h3>
+                    <p>
+                        Promovemos el consumo de productos nacionales
+                        y el fortalecimiento de las relaciones
+                        comerciales con proveedores locales.
+                    </p>
+                </article>
+
+                <article class="impact-card">
+                    <div class="number">03</div>
+                    <h3>Compromiso social</h3>
+                    <p>
+                        Participamos en iniciativas comunitarias,
+                        apoyando actividades y promoviendo
+                        el crecimiento de nuestro entorno.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECCION -->
+    <section class="section future" id="futuro">
+
+        <div class="section-container future-content">
+
+            <div class="section-label">Mirando hacia adelante</div>
+
+            <h2 class="section-title">
+                Proyección y futuro
+            </h2>
+
+            <p>
+                La Meseta tiene como visión fortalecer su presencia
+                en el mercado regional y nacional, manteniendo
+                su compromiso con la calidad y la satisfacción
+                de sus clientes.
+            </p>
+
+            <p>
+                Entre sus objetivos se encuentran implementar nuevas
+                tecnologías en los procesos de producción, mejorar
+                los canales de distribución y explorar nuevas
+                oportunidades de comercialización.
+            </p>
+
+            <p>
+                Los hermanos Selva buscan continuar desarrollando
+                su empresa, generar nuevas oportunidades de empleo
+                y contribuir al crecimiento económico de la comunidad.
+            </p>
+
+            <a href="#inicio" class="btn">
+                Volver al inicio ↑
+            </a>
+
+        </div>
+    </section>
+
+    <!-- MENSAJE FINAL -->
+    <section class="cta">
+        <h2>La Meseta, calidad que nos representa.</h2>
+
+        <p>
+            Una historia de emprendimiento, esfuerzo y sabor
+            que continúa creciendo desde Jinotepe.
+        </p>
+
+        <a href="#productos" class="btn">
+            Conoce nuestros productos
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>LA <span>MESETA.</span></h3>
+
+        <p>
+            Microempresa nicaragüense
+        </p>
+
+        <p>
+            Barrio Román Esteban, Jinotepe, Carazo, Nicaragua.
+        </p>
+
+        <hr class="footer-line">
+
+        <p>
+            © 2026 Microempresa La Meseta.
+            Todos los derechos reservados.
+        </p>
+
+        <p>
+            Diseñado con dedicación para La Meseta.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+
+            const abierto = navLinks.classList.toggle('active');
+
+            menuBtn.setAttribute('aria-expanded', abierto);
+            menuBtn.textContent = abierto ? '✕' : '☰';
+
+        });
+
+        // Cerrar menú al seleccionar una sección
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                navLinks.classList.remove('active');
+
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.textContent = '☰';
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
